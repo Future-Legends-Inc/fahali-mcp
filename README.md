@@ -6,7 +6,15 @@ in real time — public-market absorption patterns, liquidity anomalies, crash p
 detections are tracked against realized market outcomes in a signal→outcome ledger.
 
 > **Informational only — not financial advice.** Fahali detects anomalies; it does not tell you
-> or your agent what to buy or sell.
+> or your agent what to buy or sell. Fahali never holds broker credentials or custody.
+
+## Pre-Trade Execution Gate (FRCT v1)
+
+Enforce signed Fahali Risk Clearance Tokens (`FRCT v1`) cryptographically before any order byte reaches a broker:
+
+- **Hosted Paper Gate (Alpaca Paper):** `https://mcp.fahaliai.com/gate/alpaca-paper` (health: `https://mcp.fahaliai.com/gate/alpaca-paper/health`) — Paper-only, zero custody, zero stored broker keys; fails closed (`403`) on missing/blocked clearances and (`409`) on replays.
+- **Self-host Gate Proxy:** `npx @fahali/gate-proxy --upstream https://paper-api.alpaca.markets --venue alpaca_paper --port 8443` (Alpaca, Coinbase Prime, Binance Spot/Futures, custom REST venues).
+- **Guard SDKs:** `npm install @fahali/guard` (TypeScript) · `pip install fahali-guard` (Python) · runnable starters in [`Future-Legends-Inc/fahali-agent-templates`](https://github.com/Future-Legends-Inc/fahali-agent-templates).
 
 ## Tools
 

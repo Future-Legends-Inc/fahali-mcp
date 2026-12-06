@@ -2,15 +2,28 @@
 > Model Context Protocol server for Fahali's autonomous market-risk intelligence. An ensemble of independent detection engines scanning ~2,000 live markets (crypto + US equities/ETFs), real-time anomaly detection with verified signal→outcome provenance. The live roster and each engine's judged record are published at https://app.fahaliai.com/api/track-record/engines — the edge is in the composition, not the count. Informational only — not financial advice.
 
 ## Endpoints
+- [Streamable HTTP transport](https://mcp.fahaliai.com/mcp)
 - [SSE transport](https://mcp.fahaliai.com/sse)
 - [Messages endpoint](https://mcp.fahaliai.com/messages?sessionId={sessionId})
+- [JWKS public keys](https://mcp.fahaliai.com/.well-known/jwks.json)
+- [Zero-signup sandbox trial keys](https://mcp.fahaliai.com/v1/sandbox/keys)
+- [FRCT fast-path issuance](https://mcp.fahaliai.com/v1/clearance/issue)
+- [FRCT verification](https://mcp.fahaliai.com/v1/clearance/verify)
+- [FRCT venue boundary consume](https://mcp.fahaliai.com/v1/clearance/consume)
+- [Hosted FRCT Gate Proxy (Alpaca Paper sandbox)](https://mcp.fahaliai.com/gate/alpaca-paper/health)
+- [FRCT certification suite](https://mcp.fahaliai.com/v1/clearance/certify)
+- [CRO HITL approval](https://mcp.fahaliai.com/v1/clearance/approve)
+- [CRO-signed org policy](https://mcp.fahaliai.com/v1/clearance/policy/{orgId})
+- [Cross-fleet crowding radar](https://mcp.fahaliai.com/v1/clearance/crowding)
 - [Health](https://mcp.fahaliai.com/health)
 - [Landing page](https://mcp.fahaliai.com/)
 - [llms.txt](https://mcp.fahaliai.com/llms.txt)
 
-## Authentication
+## Authentication & Zero-Signup Trial
 Clients should use OAuth or provide a Fahali API key in the `Authorization: Bearer <FAHALI_API_KEY>` header. The legacy query-string key remains compatible for installed clients but should not be used in new integrations because URLs are commonly logged.
-Create a key at https://app.fahaliai.com/developer
+- **Zero-signup 24h sandbox key (<10s):** `curl -s -X POST https://mcp.fahaliai.com/v1/sandbox/keys -H "Content-Type: application/json" -d '{"agent_name":"my-agent"}'` (100 calls/day, isolated `sandbox_id` namespace and `/sandbox` FRCT issuer, zero access to production accounts or mutations).
+- **Persistent developer & enterprise keys:** Create a key at https://app.fahaliai.com/developer
+- **3-line pre-trade execution guard SDKs:** `npm install @fahali/guard` (TypeScript: CCXT, Alpaca, Hyperliquid, Coinbase AgentKit, Viem/EIP-712) and `pip install fahali-guard` (Python: CCXT, Hyperliquid, Alpaca).
 
 ## Tools
 The live catalogue is returned by `fahali_get_capabilities` and MCP `tools/list`; no static count is authoritative.
@@ -51,11 +64,14 @@ The live catalogue is returned by `fahali_get_capabilities` and MCP `tools/list`
 - fahali_get_portfolio_metrics — sentiment momentum, cascade risk, liquidity stress (Professional)
 - fahali_get_realtime_alerts — unified detection feed from the active fleet (Professional)
 
+### Cryptographic Risk Clearance (FRCT v1)
+- fahali_issue_clearance_token — issue a signed Fahali Risk Clearance Token (FRCT v1) binding execution intent (`intent_hash`) and constitutional policy (`policy_hash`) into an Ed25519 Compact JWS (plus optional EIP-712 typed data), automatic credential-to-workspace CRO policy binding (`CRO_POLICY_ENFORCED` / `CALLER_POLICY_CLAMPED`), post-ratchet `effectivePolicy`, venue risk profiles (`hyperliquid`, `jupiter_solana`, `uniswap_base`, `alpaca`, `binance`, `coinbase_prime`), deterministic `compliantEnvelope` (`PROCEED_WITH_SIGNED_FRCT` | `PROCEED_WITH_CONSTRAINTS_AND_SIGNED_FRCT` | `RESIZE_AND_REISSUE` | `ESCALATE_TO_CRO_OR_ABORT`), regime-adaptive TTL, `telemetry_status` / `degraded_feeds`, three-state enforcement (`CLEAR`, `CLEAR_WITH_CONSTRAINTS`, `BLOCK_ESCALATE`), and CRO HITL escalation; drop-in 3-line pre-trade wrappers via `@fahali/guard` (npm) and `fahali-guard` (PyPI), verifiable offline via `/.well-known/jwks.json` and `fahali-verify-frct` (PyPI & crates.io) / `@fahali/verify-frct`; zero-custody and routes no orders (Professional)
+
 ### Persistent monitoring, history & delivery
 - fahali_watch_portfolio — persist supplied positions or connected accounts together with objective, horizon, drawdown tolerance, position limit and permitted actions; evaluates immediately and in the background (Elite)
 - fahali_list_portfolio_watches — resume existing watches instead of recreating them (Elite)
 - fahali_update_portfolio_watch — change positions, mandate, thresholds, cadence or active state and immediately re-evaluate (Elite)
-- fahali_get_portfolio_decision — current HOLD/WATCH/REDUCE/EXIT judgment with what happened, why, when, what now and what invalidates it (Elite)
+- fahali_get_portfolio_decision — current MONITOR_ONLY/HOLD/WATCH/REDUCE/EXIT judgment and escalation status with what happened, why, when, what now and what invalidates it (Elite)
 - fahali_get_watch_delta — exact decision and evidence changes since the prior immutable verdict (Elite)
 - fahali_get_verdict_history — cursor, symbol, since and as_of queries over immutable watch judgments (Elite)
 - fahali_get_verdict_by_id — permanent replay of one judgment and its integrity hashes (Elite)
