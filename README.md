@@ -162,8 +162,10 @@ Cursor config (`~/.cursor/mcp.json`):
 {
   "mcpServers": {
     "fahali": {
-      "type": "sse",
-      "url": "https://mcp.fahaliai.com/sse?api_key=sk_live_..."
+      "url": "https://mcp.fahaliai.com/mcp/core",
+      "headers": {
+        "Authorization": "Bearer sk_live_..."
+      }
     }
   }
 }
@@ -175,8 +177,10 @@ Windsurf config: open **Settings → Cascade → MCP**, click **Add custom serve
 {
   "mcpServers": {
     "fahali": {
-      "type": "sse",
-      "url": "https://mcp.fahaliai.com/sse?api_key=sk_live_..."
+      "url": "https://mcp.fahaliai.com/mcp/core",
+      "headers": {
+        "Authorization": "Bearer sk_live_..."
+      }
     }
   }
 }
