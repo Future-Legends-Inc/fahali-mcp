@@ -5,16 +5,29 @@ every response. Fahali runs an ensemble of independent detection engines across 
 in real time — public-market absorption patterns, liquidity anomalies, crash precursors, regime shifts — and
 detections are tracked against realized market outcomes in a signal→outcome ledger.
 
-> **Informational only — not financial advice.** Fahali detects anomalies; it does not tell you
-> or your agent what to buy or sell. Fahali never holds broker credentials or custody.
+> **Informational only — not financial advice.** Fahali is read-only by design: it observes market risk and issues pre-trade risk clearance attestations; it does not route orders or manage capital.
 
-## Pre-Trade Execution Gate (FRCT v1)
+## 1-Line Quickstart (Streamable HTTP)
 
-Enforce signed Fahali Risk Clearance Tokens (`FRCT v1`) cryptographically before any order byte reaches a broker:
+| Endpoint | Purpose |
+|---|---|
+| `https://mcp.fahaliai.com/mcp/core` | Streamlined **8-tool** workflow surface (fits cleanly inside Cursor/Claude tool budgets) |
+| `https://mcp.fahaliai.com/mcp/sandbox` | Keyless `tools/list` + **10 anonymous IP calls/day** across 3 read-only public tools |
+| `https://mcp.fahaliai.com/mcp/advanced` | Full audit & specialist tool catalog (all tools remain callable by name on every surface) |
+| `https://mcp.fahaliai.com/mcp` | Canonical Streamable HTTP endpoint (OAuth 2.1 + RFC 9728 or `Authorization: Bearer <key>`) |
 
-- **Hosted Paper Gate (Alpaca Paper):** `https://mcp.fahaliai.com/gate/alpaca-paper` (health: `https://mcp.fahaliai.com/gate/alpaca-paper/health`) — Paper-only, zero custody, zero stored broker keys; fails closed (`403`) on missing/blocked clearances and (`409`) on replays.
-- **Self-host Gate Proxy:** `npx @fahali/gate-proxy --upstream https://paper-api.alpaca.markets --venue alpaca_paper --port 8443` (Alpaca, Coinbase Prime, Binance Spot/Futures, custom REST venues).
-- **Guard SDKs:** `npm install @fahali/guard` (TypeScript) · `pip install fahali-guard` (Python) · runnable starters in [`Future-Legends-Inc/fahali-agent-templates`](https://github.com/Future-Legends-Inc/fahali-agent-templates).
+```bash
+# Claude Code (8-tool core surface)
+claude mcp add --transport http fahali https://mcp.fahaliai.com/mcp/core
+
+# Zero-signup keyless sandbox (10 calls/day per IP, no key required)
+claude mcp add --transport http fahali-sandbox https://mcp.fahaliai.com/mcp/sandbox
+
+# Cursor / VS Code / Windsurf (mcp.json)
+# { "mcpServers": { "fahali": { "url": "https://mcp.fahaliai.com/mcp/core" } } }
+```
+
+**Unified pricing:** Free Sandbox **\$0** (10 anon IP checks/day on `/mcp/sandbox`, 100 calls/day with free API key) · Agent Builder / Guard Pro **\$49/mo** · Quant Desk **\$399/mo** · Institutional / Enterprise **\$1,499/mo flat** (up to 10 seats). Full details: `https://fahaliai.com/pricing`.
 
 ## Tools
 
@@ -77,6 +90,7 @@ Enforce signed Fahali Risk Clearance Tokens (`FRCT v1`) cryptographically before
 | `fahali_get_portfolio_decision` | Binding HOLD/WATCH/REDUCE/EXIT judgment with what, why, when and invalidation | Elite |
 | `fahali_get_watch_delta` | What changed since the previous immutable judgment and why | Elite |
 | `fahali_get_verdict_history` | Cursor- and time-queryable immutable replay, including `as_of` | Elite |
+| `fahali_get_actions_not_taken` | Per REDUCE/EXIT escalation: the observed response (or `unknown`), 24h/72h instrument and benchmark moves, dollar result; losses and gains tallied apart, unmeasured = null | Elite |
 | `fahali_get_verdict_by_id` | One permanent judgment with its evidence and content hashes | Elite |
 | `fahali_subscribe_risk` | Signed webhook/callback, Slack, Teams, account email or registered push delivery | Elite |
 | `fahali_list_risk_subscriptions` | Delivery configuration and health without exposing secrets | Elite |
@@ -95,6 +109,18 @@ transient failures, and marked failed rather than reported as sent when a channe
 | `fahali_get_engine_status` | Liveness report for the active detection fleet | Free |
 | `fahali_get_visual_intelligence` | Unified constellation graph of the active fleet | Free |
 
+## Zero-Signup Sandbox & 3-Line Execution Guard SDKs
+
+Mint an ephemeral 24-hour sandbox key (`sk_sandbox_...`, 100 calls/day, isolated `sandbox_id` & `/sandbox` FRCT issuer) with zero signup:
+
+```bash
+curl -s -X POST https://mcp.fahaliai.com/v1/sandbox/keys \
+  -H "Content-Type: application/json" \
+  -d '{"agent_name":"my-agent"}'
+```
+
+Wrap CCXT, Alpaca, Hyperliquid, Coinbase AgentKit (Solana Jupiter / Base Uniswap), or Viem/EIP-712 in 3 lines via `@fahali/guard` (`npm install @fahali/guard`) or `fahali-guard` (`pip install fahali-guard`).
+
 ## Connect (remote SSE)
 
 ```
@@ -106,7 +132,7 @@ Auth:          Authorization: Bearer <your sk_live_ key>
 **Bring your own API key.** Create one free in the Fahali app:
 [app.fahaliai.com/developer](https://app.fahaliai.com/developer) (sign in → Developer / API).
 
-- **Free developer key** — the canonical market-decision path (`fahali_get_market_decision`, `fahali_get_symbol_decision`, and the compatible `fahali_get_market_verdict`) with reduced depth, 50 calls/day.
+- **Free developer key** — the canonical market-decision path (`fahali_get_market_decision`, `fahali_get_symbol_decision`, and the compatible `fahali_get_market_verdict`) with reduced depth, 100 calls/day.
 - **Full key** (Professional tier and above) — all tools at your subscription tier.
 
 ## Local / stdio

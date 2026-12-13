@@ -1,0 +1,22 @@
+name: fahali
+about:
+  title: Fahali Market Risk & Pre-Trade Clearance
+  description: >-
+    Read-only programmatic pre-trade risk clearance (FRCT) and market-risk
+    early-warning MCP server for automated crypto bots, AI trading agents,
+    and quant desks. Every claim is pre-registered and judged in public.
+  icon: https://fahaliai.com/logo.png
+type: remote
+remote:
+  transport_type: streamable-http
+  url: https://mcp.fahaliai.com/mcp/core
+meta:
+  category: finance
+  tags:
+    - risk-management
+    - pre-trade-clearance
+    - crypto
+    - market-intelligence
+    - mcp
+source:
+  project: https://github.com/Future-Legends-Inc/fahali-mcp

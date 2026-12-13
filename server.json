@@ -11,11 +11,15 @@
   "remotes": [
     {
       "type": "streamable-http",
+      "url": "https://mcp.fahaliai.com/mcp/core"
+    },
+    {
+      "type": "streamable-http",
       "url": "https://mcp.fahaliai.com/mcp"
     },
     {
-      "type": "sse",
-      "url": "https://mcp.fahaliai.com/sse"
+      "type": "streamable-http",
+      "url": "https://mcp.fahaliai.com/mcp/sandbox"
     }
   ]
 }

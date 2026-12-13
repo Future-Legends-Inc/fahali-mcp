@@ -1,0 +1,21 @@
+{
+  "name": "fahali",
+  "version": "1.35.0",
+  "description": "Read-only pre-trade risk clearance and market-risk early warnings over Streamable HTTP MCP, with SHA-256 tamper-evident receipts and a public judged track record.",
+  "author": {
+    "name": "Future Legends Inc",
+    "url": "https://fahaliai.com"
+  },
+  "homepage": "https://fahaliai.com",
+  "repository": "https://github.com/Future-Legends-Inc/fahali-mcp",
+  "license": "MIT",
+  "mcpServers": {
+    "fahali": {
+      "type": "http",
+      "url": "https://mcp.fahaliai.com/mcp/core"
+    }
+  },
+  "skills": [
+    "./skills/fahali-risk-clearance"
+  ]
+}
