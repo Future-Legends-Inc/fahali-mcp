@@ -27,7 +27,13 @@ claude mcp add --transport http fahali-sandbox https://mcp.fahaliai.com/mcp/sand
 # { "mcpServers": { "fahali": { "url": "https://mcp.fahaliai.com/mcp/core" } } }
 ```
 
-**Unified pricing:** Free Sandbox **\$0** (10 anon IP checks/day on `/mcp/sandbox`, 100 calls/day with free API key) · Agent Builder / Guard Pro **\$49/mo** · Quant Desk **\$399/mo** · Institutional / Enterprise **\$1,499/mo flat** (up to 10 seats). Full details: `https://fahaliai.com/pricing`.
+**Unified pricing:** Free Sandbox **\$0** (10 anon IP checks/day on `/mcp/sandbox`, 100 calls/day with free API key across all 8 core tools) · Agent Builder / Guard Pro **\$49/mo** (\$490/yr, 15,000 calls/mo, or \$0.01–\$0.02 USDC/call via x402 — Base Sepolia Testnet Beta) · Quant Desk **\$399/mo** (\$3,990/yr, 150,000 calls/mo, up to 5 seats) · Institutional / Enterprise **\$1,499/mo flat** (\$14,990/yr, up to 10 seats). Full details: `https://fahaliai.com/pricing`.
+
+### Open-Source MIT Bot Starters & SDK
+- **Freqtrade Guard + Replay Notebook:** https://github.com/Future-Legends-Inc/freqtrade-fahali-guard
+- **Hummingbot V2 Contagion Controller:** https://github.com/Future-Legends-Inc/hummingbot-fahali-risk-controller
+- **Alpaca + Fahali 8-Tool MCP Agent:** https://github.com/Future-Legends-Inc/alpaca-plus-fahali-agent
+- **Python SDK (PyPI):** https://pypi.org/project/fahali-guard
 
 ## Tools
 
