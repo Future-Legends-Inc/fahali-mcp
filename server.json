@@ -1,7 +1,7 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.fahaliai/fahali",
-  "description": "Market-risk for AI agents: verified lead time, SHA-256-hashed receipts, judged record. Not advice.",
+  "description": "Clear, verifiable market-risk judgment before capital moves—for investors, desks, and AI agents.",
   "version": "1.35.0",
   "websiteUrl": "https://app.fahaliai.com",
   "repository": {

@@ -1,11 +1,8 @@
 # Fahali MCP Server
 
-Market-intelligence MCP server that ships **uncertainty-aware intelligence with provenance** on
-every response. Fahali runs an ensemble of independent detection engines across ~2,000 live crypto and US equity/ETF instruments
-in real time — public-market absorption patterns, liquidity anomalies, crash precursors, regime shifts — and
-detections are tracked against realized market outcomes in a signal→outcome ledger.
+**See clearly before capital moves.** Fahali gives investors, institutions, and AI agents independent, verifiable market judgment—surfacing hidden portfolio concentration and emerging market instability early, keeping uncertainty visible, and publishing every outcome in public, misses included.
 
-> **Informational only — not financial advice.** Fahali is read-only by design: it observes market risk and issues pre-trade risk clearance attestations; it does not route orders or manage capital.
+> **Read-only; observation, not financial advice.** Fahali observes market and portfolio risk and issues verifiable pre-trade risk judgments; it holds no custody, routes no orders, and never touches capital.
 
 ## 1-Line Quickstart (Streamable HTTP)
 
