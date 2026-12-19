@@ -4,6 +4,10 @@
 
 > **Read-only; observation, not financial advice.** Fahali observes market and portfolio risk and issues verifiable pre-trade risk judgments; it holds no custody, routes no orders, and never touches capital.
 
+## Glama listing
+
+Fahali is listed on Glama: https://glama.ai/mcp/servers/Future-Legends-Inc/fahali-mcp. Users can browse the server's tools and check its quality score there, or test it online with [MCP Inspector](https://glama.ai/mcp/inspector).
+
 ## 1-Line Quickstart (Streamable HTTP)
 
 | Endpoint | Purpose |
