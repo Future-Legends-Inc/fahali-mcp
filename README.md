@@ -1,5 +1,7 @@
 # Fahali MCP Server
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-future-legends-inc-fahali-mcp-4413456f/badge.svg)](https://www.tensorblock.co/mcp/servers/github-future-legends-inc-fahali-mcp-4413456f)
+
 **See clearly before capital moves.** Fahali gives investors, institutions, and AI agents independent, verifiable market judgment—surfacing hidden portfolio concentration and emerging market instability early, keeping uncertainty visible, and publishing every outcome in public, misses included.
 
 > **Read-only; observation, not financial advice.** Fahali observes market and portfolio risk and issues verifiable pre-trade risk judgments; it holds no custody, routes no orders, and never touches capital.
